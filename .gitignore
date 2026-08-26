@@ -1,0 +1,13 @@
+# 依赖
+node_modules/
+
+# 参考克隆（知识已内嵌到 js/knowledge.js）
+bazi-skill/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

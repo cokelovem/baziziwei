@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四柱八字 · 命理排盘</title>
+  <meta name="description" content="传统四柱八字排盘与命理分析，基于经典命理典籍，纯规则引擎，无需AI。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="cloud cloud-left" aria-hidden="true"></div>
+  <div class="cloud cloud-right" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="seal" aria-hidden="true">命</div>
+    <h1 class="site-title">四柱八字</h1>
+    <p class="site-subtitle">传统命理排盘 · 典籍为据</p>
+  </header>
+
+  <main class="main-container">
+    <!-- 输入表单 -->
+    <section id="form-section" class="card form-card">
+      <div class="card-header">
+        <span class="card-icon">录</span>
+        <h2>录入生辰</h2>
+      </div>
+
+      <form id="bazi-form" class="bazi-form" novalidate>
+        <div class="form-row">
+          <label class="form-label" for="name">姓名</label>
+          <input type="text" id="name" class="form-input" placeholder="请输入姓名" maxlength="20">
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">历法</label>
+          <div class="toggle-group" role="group" aria-label="历法选择">
+            <button type="button" class="toggle-btn active" data-calendar="solar">阳历</button>
+            <button type="button" class="toggle-btn" data-calendar="lunar">农历</button>
+          </div>
+        </div>
+
+        <div class="form-row date-row">
+          <label class="form-label" for="year">出生日期</label>
+          <div class="date-inputs">
+            <select id="year" class="form-select" required></select>
+            <span class="date-sep">年</span>
+            <select id="month" class="form-select" required></select>
+            <span class="date-sep">月</span>
+            <select id="day" class="form-select" required></select>
+            <span class="date-sep">日</span>
+          </div>
+        </div>
+
+        <div class="form-row leap-row hidden" id="leap-row">
+          <label class="form-label"></label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="leap">
+            <span class="checkmark"></span>
+            闰月
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">出生时辰</label>
+          <div class="shichen-grid" id="shichen-grid" role="group" aria-label="时辰选择">
+            <!-- JS 填充 -->
+          </div>
+          <p class="form-hint">双击时辰可输入精确时间</p>
+        </div>
+
+        <div class="form-row time-row hidden" id="time-row">
+          <label class="form-label" for="hour">精确时间</label>
+          <div class="time-inputs">
+            <input type="number" id="hour" class="form-input time-input" min="0" max="23" placeholder="时">
+            <span class="date-sep">:</span>
+            <input type="number" id="minute" class="form-input time-input" min="0" max="59" placeholder="分">
+            <button type="button" class="link-btn" id="use-shichen">改选时辰</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">性别</label>
+          <div class="toggle-group" role="group" aria-label="性别">
+            <button type="button" class="toggle-btn active" data-sex="男">男</button>
+            <button type="button" class="toggle-btn" data-sex="女">女</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="province">出生地</label>
+          <div class="place-inputs">
+            <select id="province" class="form-select" required>
+              <option value="">请选择省份</option>
+            </select>
+            <select id="city" class="form-select" required disabled>
+              <option value="">请选择城市</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <span class="btn-text">开始排盘</span>
+          <span class="btn-ripple"></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 加载动画 -->
+    <section id="loading-section" class="card loading-card hidden">
+      <div class="loading-seal">
+        <div class="seal-spin">命</div>
+      </div>
+      <p class="loading-text">正在排盘演算…</p>
+      <div class="loading-steps">
+        <span class="step active">四柱</span>
+        <span class="step">大运</span>
+        <span class="step">神煞</span>
+        <span class="step">析命</span>
+      </div>
+    </section>
+
+    <!-- 结果展示 -->
+    <section id="result-section" class="hidden">
+      <!-- 四柱展示 -->
+      <div class="card pillars-card" id="pillars-display">
+        <div class="pillars-header">
+          <h2 id="result-name">缘主命盘</h2>
+          <p id="result-meta" class="result-meta"></p>
+        </div>
+        <div class="pillars-grid" id="pillars-grid">
+          <!-- JS 填充 -->
+        </div>
+        <div class="pillars-summary" id="pillars-summary"></div>
+      </div>
+
+      <!-- 分析报告 -->
+      <div id="report-sections">
+        <!-- JS 填充 -->
+      </div>
+
+      <button type="button" class="back-btn" id="back-btn">重新排盘</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>知识库来源：<a href="https://github.com/jinchenma94/bazi-skill" target="_blank" rel="noopener">bazi-skill</a></p>
+    <p>仅供传统文化学习与娱乐参考</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
